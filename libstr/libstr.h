@@ -68,16 +68,16 @@ char	*strFindLastOf(const char *s, const char *set);
 char	*strFindLastNotOf(const char *s, const char *set);
 
 /**
- * @brief Returns a pointer to the first occurrence of the substring @a needle in @a s.
+ * @brief Returns a pointer to the first occurrence of the substring @a needle in @a haystack.
  * @return A pointer to the occurrence, or NULL if @a needle is not found.
  */
-char	*strFind(const char *s, const char *needle);
+char	*strFind(const char *haystack, const char *needle);
 
 /**
  * @brief Returns a pointer to the first occurrence of the substring @a needle within the first @a n characters of @a s.
  * @return A pointer to the occurrence, or NULL if @a needle is not found.
  */
-char	*strFindN(const char *s, const char *needle, size_t n);
+char	*strFindN(const char *haystack, const char *needle, size_t n);
 
 /**
  * @brief Compares the two strings @a s1 and @a s2.
@@ -386,15 +386,15 @@ char	*strFindLastNotOf(const char *s, const char *set)
 	return (last);
 }
 
-char	*strFind(const char *s, const char *needle)
+char	*strFind(const char *haystack, const char *needle)
 {
 	size_t	needle_size;
 	char	*occ;
 
-	if (NULL == s || NULL == needle)
+	if (NULL == haystack || NULL == needle)
 		return (NULL);
 	needle_size = strLength(needle);
-	occ = strFindFirstOfChar(s, *needle);
+	occ = strFindFirstOfChar(haystack, *needle);
 	while (occ)
 	{
 		if (0 == strCompareN(occ, needle, needle_size))
@@ -404,21 +404,21 @@ char	*strFind(const char *s, const char *needle)
 	return (NULL);
 }
 
-char	*strFindN(const char *s, const char *needle, size_t n)
+char	*strFindN(const char *haystack, const char *needle, size_t n)
 {
 	size_t	needle_size;
 	char	*occ;
 
-	if (NULL == s || NULL == needle || 0 == n)
+	if (NULL == haystack || NULL == needle || 0 == n)
 		return (NULL);
 	needle_size = strLengthN(needle, n);
-	occ = strFindFirstOfChar(s, *needle);
+	occ = strFindFirstOfChar(haystack, *needle);
 	while (occ)
 	{
 		if (0 == strCompareN(occ, needle, needle_size))
 			return (occ);
 		occ = strFindFirstOfChar(occ + 1, *needle);
-		if (occ - s + needle_size > n)
+		if (occ - haystack + needle_size > n)
 			return (NULL);
 	}
 	return (NULL);
