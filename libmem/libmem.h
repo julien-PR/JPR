@@ -34,6 +34,12 @@ void	*memFindFirstByte(const void *s, int c, size_t n);
 void	*memFindLastByte(const void *s, int c, size_t n);
 
 /**
+ * @brief Returns a pointer to the first occurrence of @a needle within the first @a hsize bytes of @a haystack.
+ * @return A pointer to the occurrence, or NULL if @a needle is not found.
+ */
+void	*memFind(const void *haystack, const void *needle, size_t hsize, size_t nsize);
+
+/**
  * @brief Compares at most the first @a n bytes of @a s1 and @a s2.
  * @return A negative value if @a s1 is less than @a s2, a positive value if @a s1 is greater than @a s2, or 0 if they are equal.
  */
@@ -137,6 +143,22 @@ void	*memFindLastByte(const void *s, int c, size_t n)
 		++index;
 	}
 	return (last);
+}
+
+void	*memFind(const void *haystack, const void *needle, size_t hsize, size_t nsize)
+{
+	char	*occ;
+
+	if (NULL == haystack || NULL == needle)
+		return (NULL);
+	occ = memFindFirstByte(haystack, *(char *)needle, hsize);
+	while (occ)
+	{
+		if (0 == memCompare(occ, needle, nsize))
+			return (occ);
+		occ = memFindFirstByte(occ + 1, *(char *)needle, hsize - (occ - (char *)haystack));
+	}
+	return (NULL);
 }
 
 int	memCompare(const void *s1, const void *s2, size_t n)
