@@ -41,6 +41,12 @@ void	*fileReadFd(int fd, size_t *sizeptr);
 void	*fileRead(const char *path, size_t *sizeptr);
 
 /**
+ * @brief Opens the text file located at @a path, then reads it entirely.
+ * @return The allocated text file content, or NULL on failure
+ */
+char	*fileReadText(const char *path);
+
+/**
  * @brief Write @a size bytes from @a data to @a fd.
  * @return The number of written bytes on success, or -1 on failure.
  */
@@ -184,7 +190,7 @@ void	*fileReadFd(int fd, size_t *sizeptr)
 void	*fileRead(const char *path, size_t *sizeptr)
 {
 	int		fd;
-	char	*data = NULL;
+	void	*data = NULL;
 
 	if (sizeptr)
 		*sizeptr = 0;
@@ -198,6 +204,36 @@ void	*fileRead(const char *path, size_t *sizeptr)
 	data = fileReadFd(fd, sizeptr);
 	close(fd);
 	return (data);
+}
+
+char	*fileReadText(const char *path)
+{
+	int		fd;
+	size_t	size;
+	void	*data = NULL;
+	char	*text = NULL;
+
+	if (NULL == path)
+		return (NULL);
+	if (0 != access(path, F_OK | R_OK))
+		return (NULL);
+	fd = open(path, O_RDONLY);
+	if (-1 == fd)
+		return (NULL);
+	data = fileReadFd(fd, &size);
+	close(fd);
+	if (NULL == data)
+		return (NULL);
+	text = malloc(sizeof(char) * (size + 1));
+	if (NULL == text)
+	{
+		free(data);
+		return (NULL);
+	}
+	memCopy(text, data, size);
+	memConcat(text, "", size, 1);
+	free(data);
+	return (text);
 }
 
 ssize_t	fileWrite(int fd, const void *data, size_t size)
