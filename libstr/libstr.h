@@ -9,6 +9,18 @@
 #ifndef JPR_LIBSTR_H
 # define JPR_LIBSTR_H
 
+# ifndef JPR_LIBSTR_DEF
+#  ifdef JPR_LIBSTR_STATIC
+#   if defined(__GNUC__) || defined(__clang__)
+#    define JPR_LIBSTR_DEF static __attribute__((unused))
+#   else
+#    define JPR_LIBSTR_DEF static
+#   endif
+#  else
+#   define JPR_LIBSTR_DEF
+#  endif
+# endif
+
 # include <stdlib.h>
 # include <ctype.h>
 # include <stdbool.h>
@@ -19,138 +31,138 @@
 /**
  * @brief Returns the length of @a s.
  */
-size_t	strLength(const char *s);
+JPR_LIBSTR_DEF size_t	strLength(const char *s);
 
 /**
  * @brief Returns @a n if smaller than the length of @a s.
  */
-size_t	strLengthN(const char *s, size_t n);
+JPR_LIBSTR_DEF size_t	strLengthN(const char *s, size_t n);
 
 /**
  * @brief Returns a pointer to the end of @a s, the terminating null character.
  */
-const char	*strEnd(const char *s);
+JPR_LIBSTR_DEF const char	*strEnd(const char *s);
 
 /**
  * @brief Returns a pointer to the first occurrence of @a c in @a s.
  * @return A pointer to the occurrence, or NULL if @a c is not found.
  */
-char	*strFindFirstOfChar(const char *s, char c);
+JPR_LIBSTR_DEF char	*strFindFirstOfChar(const char *s, char c);
 
 /**
  * @brief Returns a pointer to the last occurrence of @a c in @a s.
  * @return A pointer to the occurrence, or NULL if @a c is not found.
  */
-char	*strFindLastOfChar(const char *s, char c);
+JPR_LIBSTR_DEF char	*strFindLastOfChar(const char *s, char c);
 
 /**
  * @brief Returns a pointer to the first occurrence of any character from @a set in @a s.
  * @return A pointer to the occurrence, or NULL if no character is found.
  */
-char	*strFindFirstOf(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strFindFirstOf(const char *s, const char *set);
 
 /**
  * @brief Returns a pointer to the first occurrence of any character from @a s that doesn't appear in @a set.
  * @return A pointer to the occurrence, or NULL if no character is found.
  */
-char	*strFindFirstNotOf(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strFindFirstNotOf(const char *s, const char *set);
 
 /**
  * @brief Returns a pointer to the last occurrence of any character from @a set in @a s.
  * @return A pointer to the occurrence, or NULL if no character is found.
  */
-char	*strFindLastOf(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strFindLastOf(const char *s, const char *set);
 
 /**
  * @brief Returns a pointer to the last occurrence of any character from @a s that doesn't appear in @a set.
  * @return A pointer to the occurrence, or NULL if no character is found.
  */
-char	*strFindLastNotOf(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strFindLastNotOf(const char *s, const char *set);
 
 /**
  * @brief Returns a pointer to the first occurrence of the substring @a needle in @a haystack.
  * @return A pointer to the occurrence, or NULL if @a needle is not found.
  */
-char	*strFind(const char *haystack, const char *needle);
+JPR_LIBSTR_DEF char	*strFind(const char *haystack, const char *needle);
 
 /**
  * @brief Returns a pointer to the first occurrence of the substring @a needle within the first @a n characters of @a s.
  * @return A pointer to the occurrence, or NULL if @a needle is not found.
  */
-char	*strFindN(const char *haystack, const char *needle, size_t n);
+JPR_LIBSTR_DEF char	*strFindN(const char *haystack, const char *needle, size_t n);
 
 /**
  * @brief Compares the two strings @a s1 and @a s2.
  * @return A negative value if @a s1 is less than @a s2, a positive value if @a s1 is greater than @a s2, or 0 if they are equal.
  */
-int	strCompare(const char *s1, const char *s2);
+JPR_LIBSTR_DEF int	strCompare(const char *s1, const char *s2);
 
 /**
  * @brief Compares at most the first @a n characters of @a s1 and @a s2.
  * @return A negative value if @a s1 is less than @a s2, a positive value if @a s1 is greater than @a s2, or 0 if they are equal.
  */
-int	strCompareN(const char *s1, const char *s2, size_t n);
+JPR_LIBSTR_DEF int	strCompareN(const char *s1, const char *s2, size_t n);
 
 /**
  * @brief Copies @a src into @a dst.
  * @warning @a dst must be large enough to hold @a src and its null terminator.
  * @return @a dst on success, or NULL on failure.
  */
-char	*strCopy(char *dst, const char *src);
+JPR_LIBSTR_DEF char	*strCopy(char *dst, const char *src);
 
 /**
  * @brief Copies at most the first @a n characters of @a src into @a dst.
  * @warning @a dst must be large enough to hold the copied characters and the null terminator.
  * @return @a dst on success, or NULL on failure.
  */
-char	*strCopyN(char *dst, const char *src, size_t n);
+JPR_LIBSTR_DEF char	*strCopyN(char *dst, const char *src, size_t n);
 
 /**
  * @brief Concatenates @a src to the end of @a dst.
  * @warning @a dst must be null-terminated and large enough to hold the result.
  * @return @a dst on success, or NULL on failure.
  */
-char	*strConcat(char *dst, const char *src);
+JPR_LIBSTR_DEF char	*strConcat(char *dst, const char *src);
 
 /**
  * @brief Concatenates at most the first @a n characters of @a src to @a dst.
  * @warning @a dst must be null-terminated and large enough to hold the result.
  * @return @a dst on success, or NULL on failure.
  */
-char	*strConcatN(char *dst, const char *src, size_t n);
+JPR_LIBSTR_DEF char	*strConcatN(char *dst, const char *src, size_t n);
 
 /**
  * @brief Returns an allocated copy of @a s.
  * @return A pointer to the allocated string, or NULL on failure.
  */
-char	*strDup(const char *s);
+JPR_LIBSTR_DEF char	*strDup(const char *s);
 
 /**
  * @brief Returns an allocated copy of the first @a n characters of @a s.
  * @return A pointer to the allocated string, or NULL on failure.
  */
-char	*strDupN(const char *s, size_t n);
+JPR_LIBSTR_DEF char	*strDupN(const char *s, size_t n);
 
 /**
  * @brief Appends @a src to the end of @a dst.
  * @param dst A pointer to the allocated string to modify.
  * @return A pointer to the resulting string, or NULL on failure.
  */
-char	*strAppend(char **dst, const char *src);
+JPR_LIBSTR_DEF char	*strAppend(char **dst, const char *src);
 
 /**
  * @brief Appends at most the first @a n characters of @a src to @a dst.
  * @param dst A pointer to the allocated string to modify.
  * @return A pointer to the resulting string, or NULL on failure.
  */
-char	*strAppendN(char **dst, const char *src, size_t n);
+JPR_LIBSTR_DEF char	*strAppendN(char **dst, const char *src, size_t n);
 
 /**
  * @brief Inserts @a src into @a dst at @a index.
  * @param dst A pointer to the allocated string to modify.
  * @return A pointer to the resulting string, or NULL on failure.
  */
-char	*strInsert(char **dst, const char *src, size_t index);
+JPR_LIBSTR_DEF char	*strInsert(char **dst, const char *src, size_t index);
 
 /**
  * @brief Joins all strings in @a src, using @a sep as a separator.
@@ -159,115 +171,115 @@ char	*strInsert(char **dst, const char *src, size_t index);
  * @warning @a src must end with a NULL pointer to indicate the end of the array.
  * @return The allocated joined string, or NULL on failure.
  */
-char	*strJoin(const char *const *src, const char *sep);
+JPR_LIBSTR_DEF char	*strJoin(const char *const *src, const char *sep);
 
 /**
  * @brief Splits @a src whenever a character from @a set is found.
  * @return An allocated array of strings, or NULL on failure.
  */
-char	**strSplit(const char *src, const char *set);
+JPR_LIBSTR_DEF char	**strSplit(const char *src, const char *set);
 
 /**
  * @brief Removes leading characters from @a s that belong to @a set.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimLeft(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strTrimLeft(const char *s, const char *set);
 
 /**
  * @brief Removes trailing characters from @a s that belong to @a set.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimRight(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strTrimRight(const char *s, const char *set);
 
 /**
  * @brief Removes leading characters from @a s until any characters from @a set is found.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimLeftUntil(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strTrimLeftUntil(const char *s, const char *set);
 
 /**
  * @brief Removes trailing characters from @a s until any characters from @a set is found.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimRightUntil(const char *s, const char *set);
+JPR_LIBSTR_DEF char	*strTrimRightUntil(const char *s, const char *set);
 
 /**
  * @brief Removes leading characters from @a s until @a isdelimFn returns a non-zero value.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimLeftUntilIsDelim(const char *s, int (*isdelimFn)(int c));
+JPR_LIBSTR_DEF char	*strTrimLeftUntilIsDelim(const char *s, int (*isdelimFn)(int c));
 
 /**
  * @brief Removes trailing characters from @a s until @a isdelimFn returns a non-zero value.
  * @return The allocated trimmed string, or NULL on failure.
  */
-char	*strTrimRightUntilIsDelim(const char *s, int (*isdelimFn)(int c));
+JPR_LIBSTR_DEF char	*strTrimRightUntilIsDelim(const char *s, int (*isdelimFn)(int c));
 
 /**
  * @brief Returns the substring of @a s from @a start to @a start + @a length characters.
  * @return The allocated substring, or NULL on failure.
  */
-char	*strSub(const char *s, size_t start, size_t length);
+JPR_LIBSTR_DEF char	*strSub(const char *s, size_t start, size_t length);
 
 /**
  * @brief Replaces every occurrence of @a old_s with @a new_s in @a s.
  * @param s A pointer to the allocated string to modify.
  * @return A pointer to the resulting string, or NULL on failure.
  */
-char	*strReplace(char **s, const char *old_s, const char *new_s);
+JPR_LIBSTR_DEF char	*strReplace(char **s, const char *old_s, const char *new_s);
 
 /**
  * @brief Converts the initial portion of @a s to an integer.
  * @return The converted integer on success, 0 if the conversion is impossible.
  */
-int		strToInt(const char *s);
+JPR_LIBSTR_DEF int		strToInt(const char *s);
 
 /**
  * @brief Converts the initial portion of @a s to an unsigned integer.
  * @return The converted unsigned integer on success, 0 if the conversion is impossible.
  */
-unsigned	strToUnsigned(const char *s);
+JPR_LIBSTR_DEF unsigned	strToUnsigned(const char *s);
 
 /**
  * @brief Converts the initial portion of @a s to a long integer.
  * @return The converted long integer on success, 0 if the conversion is impossible.
  */
-long	strToLong(const char *s);
+JPR_LIBSTR_DEF long	strToLong(const char *s);
 
 /**
  * @brief Converts the initial portion of @a s to an unsigned long integer.
  * @return The converted unsigned long integer on success, 0 if the conversion is impossible.
  */
-unsigned long	strToUnsignedLong(const char *s);
+JPR_LIBSTR_DEF unsigned long	strToUnsignedLong(const char *s);
 
 /**
  * @brief Converts the initial portion of @a s to a double.
  * @return The converted double on success, 0 if the conversion is impossible.
  */
-double	strToDouble(const char *s, char **endptr);
+JPR_LIBSTR_DEF double	strToDouble(const char *s, char **endptr);
 
 /**
  * @brief Converts all lower case characters from @a s to upper case characters.
  */
-char	*strToUpper(char *s);
+JPR_LIBSTR_DEF char	*strToUpper(char *s);
 
 /**
  * @brief Converts all upper case characters from @a s to lower case characters.
  */
-char	*strToLower(char *s);
+JPR_LIBSTR_DEF char	*strToLower(char *s);
 
 /**
  * @brief Returns the number of words in @a s.
  *
  * A word is separated by one or more characters from @a set.
  */
-size_t	strCountWords(const char *s, const char *set);
+JPR_LIBSTR_DEF size_t	strCountWords(const char *s, const char *set);
 
 /**
  * @brief Frees an array of strings.
  * @warning @a s must end with a NULL pointer to indicate the end of the array.
  */
-void	strDestroy(char **strs);
+JPR_LIBSTR_DEF void	strDestroy(char **strs);
 
 #endif // JPR_LIBSTR_H
 
