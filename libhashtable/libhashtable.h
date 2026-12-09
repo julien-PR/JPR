@@ -9,6 +9,18 @@
 #ifndef JPR_LIBHASHTABLE_H
 # define JPR_LIBHASHTABLE_H
 
+# ifndef JPR_LIBHASHTABLE_DEF
+#  ifdef JPR_LIBHASHTABLE_STATIC
+#   if defined(__GNUC__) || defined(__clang__)
+#    define JPR_LIBHASHTABLE_DEF static __attribute__((unused))
+#   else
+#    define JPR_LIBHASHTABLE_DEF static
+#   endif
+#  else
+#   define JPR_LIBHASHTABLE_DEF
+#  endif
+# endif
+
 # include <stdlib.h>
 # include "libllist.h"
 
@@ -43,40 +55,40 @@ typedef struct s_hashTable
  * @param initial_capacity The initial number of entries the table can store.
  * @return A pointer to the newly created hash table.
  */
-t_hashtable	*hashtableNew(size_t initial_capacity);
+JPR_LIBHASHTABLE_DEF t_hashtable	*hashtableNew(size_t initial_capacity);
 
 /**
  * @brief Stores data inside the table if key is inexistent, updates it otherwise.
  * @return The updated hash table.
  */
-t_hashtable	*hashtableSet(t_hashtable *table, const char *key, void *data);
+JPR_LIBHASHTABLE_DEF t_hashtable	*hashtableSet(t_hashtable *table, const char *key, void *data);
 
 /**
  * @brief Searches the corresponding node inside the table.
  * @return A pointer to the key node.
  */
-t_hashtableEntry	*hashtableGet(const t_hashtable *table, const char *key);
+JPR_LIBHASHTABLE_DEF t_hashtableEntry	*hashtableGet(const t_hashtable *table, const char *key);
 
 /**
  * @brief Creates an allocated copy of src.
  * @return A pointer to the copy.
  */
-t_hashtable	*hashtableDup(const t_hashtable *src);
+JPR_LIBHASHTABLE_DEF t_hashtable	*hashtableDup(const t_hashtable *src);
 
 /**
  * @brief Destroys allocated data and the hash table pointer.
  */
-void	hashtableDestroy(t_hashtable *table);
+JPR_LIBHASHTABLE_DEF void	hashtableDestroy(t_hashtable *table);
 
 /**
  * @brief Sets the destroy function that is called on the entry data when it needs to be destroyed.
  */
-void	hashtableEntryFuncDestroySet(t_hashtableEntryFuncDestroy fn);
+JPR_LIBHASHTABLE_DEF void	hashtableEntryFuncDestroySet(t_hashtableEntryFuncDestroy fn);
 
 /**
  * @brief Sets the dup function that is called on the entry data when it needs to be duplicated.
  */
-void	hashtableEntryFuncDupSet(t_hashtableEntryFuncDup fn);
+JPR_LIBHASHTABLE_DEF void	hashtableEntryFuncDupSet(t_hashtableEntryFuncDup fn);
 
 #endif // JPR_LIBHASHTABLE_H
 

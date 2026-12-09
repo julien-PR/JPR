@@ -8,6 +8,18 @@
 #ifndef JPR_LIBLLIST_H
 # define JPR_LIBLLIST_H
 
+# ifndef JPR_LIBLLIST_DEF
+#  ifdef JPR_LIBLLIST_STATIC
+#   if defined(__GNUC__) || defined(__clang__)
+#    define JPR_LIBLLIST_DEF static __attribute__((unused))
+#   else
+#    define JPR_LIBLLIST_DEF static
+#   endif
+#  else
+#   define JPR_LIBLLIST_DEF
+#  endif
+# endif
+
 # include <stdlib.h>
 
 /**
@@ -38,17 +50,17 @@ typedef struct s_llist
  * @brief Creates a new allocated t_llist node using @a data.
  * @return The allocated node on success, or NULL on failure.
  */
-t_llist	*llistNew(void  *data);
+JPR_LIBLLIST_DEF t_llist	*llistNew(void  *data);
 
 /**
  * @brief Returns the number of nodes in @a head.
  */
-size_t	llistLength(t_llist *head);
+JPR_LIBLLIST_DEF size_t	llistLength(t_llist *head);
 
 /**
  * @brief Returns the @a nth node in @a head, starting from 0.
  */
-t_llist	*llistGet(t_llist *head, size_t n);
+JPR_LIBLLIST_DEF t_llist	*llistGet(t_llist *head, size_t n);
 
 /**
  * @brief Returns the first node in @a head that is equal to @a arg.
@@ -56,7 +68,7 @@ t_llist	*llistGet(t_llist *head, size_t n);
  * @param arg The argument that will be passed in as the data parameter in the @a compare function.
  * @return A pointer to the matching node, or NULL if no matching node is found.
  */
-t_llist	*llistGetFor(t_llist *head, t_llistCompareFn compare, const void *arg);
+JPR_LIBLLIST_DEF t_llist	*llistGetFor(t_llist *head, t_llistCompareFn compare, const void *arg);
 
 /**
  * @brief Duplicates @a head, meaning it creates a new t_llist, with duplicated data.
@@ -64,26 +76,26 @@ t_llist	*llistGetFor(t_llist *head, t_llistCompareFn compare, const void *arg);
  * @param destroy If not NULL, frees each allocated node's data in case of error, or does noting otherwise.
  * @return A pointer to the duplicated t_llist on success, or NULL on failure.
  */
-t_llist	*llistDup(t_llist *head, t_llistDupFn dup, t_llistDestroyFn destroy);
+JPR_LIBLLIST_DEF t_llist	*llistDup(t_llist *head, t_llistDupFn dup, t_llistDestroyFn destroy);
 
 /**
  * @brief Appends @a lst at the end of @a head.
  * @return @a head on success, or NULL on failure.
  */
-t_llist	*llistPushBack(t_llist **head, t_llist *lst);
+JPR_LIBLLIST_DEF t_llist	*llistPushBack(t_llist **head, t_llist *lst);
 
 /**
  * @brief Removes a node at the end of @a head.
  * @warning If @a head posses only one node, sets @a *head to NULL.
  * @return A pointer to the popped node or NULL if head is empty.
  */
-t_llist	*llistPop(t_llist **head);
+JPR_LIBLLIST_DEF t_llist	*llistPop(t_llist **head);
 
 /**
  * @brief Destroys @a head and all its data using @a destroyDataFn, and sets @a head to NULL;
  * @param destroy If not NULL, frees each allocated node's data, or does noting otherwise.
  */
-void	llistDestroy(t_llist **head, t_llistDestroyFn destroy);
+JPR_LIBLLIST_DEF void	llistDestroy(t_llist **head, t_llistDestroyFn destroy);
 
 #endif // JPR_LIBLLIST_H
 

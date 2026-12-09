@@ -9,48 +9,60 @@
 #ifndef JPR_LIBMEM_H
 # define JPR_LIBMEM_H
 
+# ifndef JPR_LIBMEM_DEF
+#  ifdef JPR_LIBMEM_STATIC
+#   if defined(__GNUC__) || defined(__clang__)
+#    define JPR_LIBMEM_DEF static __attribute__((unused))
+#   else
+#    define JPR_LIBMEM_DEF static
+#   endif
+#  else
+#   define JPR_LIBMEM_DEF
+#  endif
+# endif
+
 # include <stdlib.h>
 
 /**
  * @brief Sets the firsts @a n bytes from @a s to @a c.
  */
-void	*memSet(void *s, int c, size_t n);
+JPR_LIBMEM_DEF void	*memSet(void *s, int c, size_t n);
 
 /**
  * @brief Rearranges the first @a n bytes of @a s in the opposite order.
  */
-void	*memRev(void *s, size_t n);
+JPR_LIBMEM_DEF void	*memRev(void *s, size_t n);
 
 /**
  * @brief Returns a pointer to the first occurrence of @a c within the first @a n bytes of @a s.
  * @return A pointer to the occurrence, or NULL if @a c is not found.
  */
-void	*memFindFirstByte(const void *s, int c, size_t n);
+JPR_LIBMEM_DEF void	*memFindFirstByte(const void *s, int c, size_t n);
 
 /**
  * @brief Returns a pointer to the last occurrence of @a c within the first @a n bytes of @a s.
  * @return A pointer to the occurrence, or NULL if @a c is not found.
  */
-void	*memFindLastByte(const void *s, int c, size_t n);
+JPR_LIBMEM_DEF void	*memFindLastByte(const void *s, int c, size_t n);
 
 /**
  * @brief Returns a pointer to the first occurrence of @a needle within the first @a hsize bytes of @a haystack.
  * @return A pointer to the occurrence, or NULL if @a needle is not found.
  */
-void	*memFind(const void *haystack, const void *needle, size_t hsize, size_t nsize);
+JPR_LIBMEM_DEF void	*memFind(const void *haystack, const void *needle, size_t hsize, size_t nsize);
 
 /**
  * @brief Compares at most the first @a n bytes of @a s1 and @a s2.
  * @return A negative value if @a s1 is less than @a s2, a positive value if @a s1 is greater than @a s2, or 0 if they are equal.
  */
-int	memCompare(const void *s1, const void *s2, size_t n);
+JPR_LIBMEM_DEF int	memCompare(const void *s1, const void *s2, size_t n);
 
 /**
  * @brief Copies at most the first @a n bytes of @a src into @a dst.
  * @warning @a dst must be large enough to hold the copied bytes.
  * @return @a dst on success, or NULL on failure.
  */
-void	*memCopy(void *dst, const void *src, size_t n);
+JPR_LIBMEM_DEF void	*memCopy(void *dst, const void *src, size_t n);
 
 /**
  * @brief Copies at most the first @a n bytes of @a src into @a dst. 
@@ -59,21 +71,21 @@ void	*memCopy(void *dst, const void *src, size_t n);
  * @warning @a dst must be large enough to hold the copied bytes.
  * @return @a dst on success, or NULL on failure.
  */
-void	*memMove(void *dst, const void *src, size_t n);
+JPR_LIBMEM_DEF void	*memMove(void *dst, const void *src, size_t n);
 
 /**
  * @brief Concatenates the first @a src_size bytes of @a src at the end of @a dst.
  * @warning @a dst must be large enough to hold the result.
  * @return @a dst on success, or NULL on failure.
  */
-void	*memConcat(void *dst, const void *src, size_t dst_size, size_t src_size);
+JPR_LIBMEM_DEF void	*memConcat(void *dst, const void *src, size_t dst_size, size_t src_size);
 
 /**
  * @brief Copies at most the first @a n bytes of @a data into an allocated buffer. 
  * @warning undefined behavior may occur in case @a n is greater than @a data size.
  * @return An allocated copy of @a data on success, or NULL on failure.
  */
-void	*memDup(const void *data, size_t n);
+JPR_LIBMEM_DEF void	*memDup(const void *data, size_t n);
 
 #endif // JPR_LIBMEM_H
 

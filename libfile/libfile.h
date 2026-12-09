@@ -9,6 +9,18 @@
 #ifndef JPR_LIBFILE_H
 # define JPR_LIBFILE_H
 
+# ifndef JPR_LIBFILE_DEF
+#  ifdef JPR_LIBFILE_STATIC
+#   if defined(__GNUC__) || defined(__clang__)
+#    define JPR_LIBFILE_DEF static __attribute__((unused))
+#   else
+#    define JPR_LIBFILE_DEF static
+#   endif
+#  else
+#   define JPR_LIBFILE_DEF
+#  endif
+# endif
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
@@ -24,51 +36,51 @@
  * @param sizeptr The size of the returned line in bytes.
  * @return The allocated line, with the line feed '\\n' at its end, or NULL on failure.
  */
-void	*fileReadLine(int fd, size_t *sizeptr);
+JPR_LIBFILE_DEF void	*fileReadLine(int fd, size_t *sizeptr);
 
 /**
  * @brief Reads data from @a fd until nothing's left.
  * @param sizeptr The size of the returned data in bytes.
  * @return The allocated file content, or NULL on failure
  */
-void	*fileReadFd(int fd, size_t *sizeptr);
+JPR_LIBFILE_DEF void	*fileReadFd(int fd, size_t *sizeptr);
 
 /**
  * @brief Opens the file located at @a path, then reads it entirely.
  * @param sizeptr The size of the returned data in bytes.
  * @return The allocated file content, or NULL on failure
  */
-void	*fileRead(const char *path, size_t *sizeptr);
+JPR_LIBFILE_DEF void	*fileRead(const char *path, size_t *sizeptr);
 
 /**
  * @brief Opens the text file located at @a path, then reads it entirely.
  * @return The allocated text file content, or NULL on failure
  */
-char	*fileReadText(const char *path);
+JPR_LIBFILE_DEF char	*fileReadText(const char *path);
 
 /**
  * @brief Write @a size bytes from @a data to @a fd.
  * @return The number of written bytes on success, or -1 on failure.
  */
-ssize_t	fileWrite(int fd, const void *data, size_t size);
+JPR_LIBFILE_DEF ssize_t	fileWrite(int fd, const void *data, size_t size);
 
 /**
  * @brief Creates and opens as read only the file named @a name. If @a name already exists, opens it as read only.
  * @return The file descriptor of the created file on success, or -1 on failure.
  */
-int	fileCreate(const char *name);
+JPR_LIBFILE_DEF int	fileCreate(const char *name);
 
 /**
  * @brief Opens the file located at @a path using @a flags.
  * @return The file descriptor of the opened file on success, or -1 on failure.
  */
-int	fileOpen(const char *path, int flags);
+JPR_LIBFILE_DEF int	fileOpen(const char *path, int flags);
 
 /**
  * @brief Closes every file descriptor in @a fds that is valid.
  * @param n The number of file descriptors in fds.
  */
-void	fileClose(size_t n, int *fds);
+JPR_LIBFILE_DEF void	fileClose(size_t n, int *fds);
 
 #endif // JPR_LIBFILE_H
 
